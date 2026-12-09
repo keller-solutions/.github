@@ -13,7 +13,8 @@ jobs:
   changelog-version-check:
     name: CHANGELOG Version Check
     runs-on: ubuntu-latest
-    if: github.event_name == 'pull_request' && github.base_ref == 'main'
+    # Dependabot never edits CHANGELOG.md; its bumps ship in the next release.
+    if: github.event_name == 'pull_request' && github.base_ref == 'main' && github.event.pull_request.user.login != 'dependabot[bot]'
     timeout-minutes: 5
 
     steps:
