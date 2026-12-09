@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.2] - 2026-12-09
+
+### Fixed
+
+- `changelog-version-check.yml` skips pull requests opened by Dependabot. Dependabot never bumps `CHANGELOG.md`, so the check failed every dependency PR in every project that calls it; those bumps now ship in the next release instead
+
 ## [0.2.1] - 2026-11-19
 
 ### Fixed
